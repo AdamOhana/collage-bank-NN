@@ -22,14 +22,28 @@ st.dataframe(df, hide_index=True)
 if "active_action" not in st.session_state:
     st.session_state["active_action"] = None
 
+def render_add_account():
+    owner = st.text_input("Owner name")
+    if st.button("Confirm Add"):
+        if owner:
+            bank.create_account(owner)
+            st.session_state["active_action"] = None
+            st.rerun()
+
 ACTIONS = {
     "Add Account": render_add_account,
     "Simulate": render_simulate,
     "Delete Account": render_delete_account,
+    # "Deposit": render_deposit,
+}
+
+# 4. Render the row of buttons
 cols = st.columns(len(ACTIONS))
 for col, label in zip(cols, ACTIONS):
     if col.button(label, use_container_width=True):
         st.session_state["active_action"] = label
+
+# 5. Render the active form below the buttons
 active = st.session_state["active_action"]
 if active in ACTIONS:
     st.divider()
