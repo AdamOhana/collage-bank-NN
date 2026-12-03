@@ -22,6 +22,14 @@ st.dataframe(df, hide_index=True)
 if "active_action" not in st.session_state:
     st.session_state["active_action"] = None
 
+@st.dialog("error dialog")
+def error_dialog(e):
+    st.text(e)
+    if st.button("okay..."):
+        st.session_state["active_action"] = None
+        st.rerun()
+
+
 def render_add_account():
     owner = st.text_input("Owner name")
     if st.button("Confirm Add"):
@@ -37,6 +45,18 @@ def render_simulate():
         simulate(bank, int(months))
         st.session_state["active_action"] = None
         st.rerun()
+
+
+def render_delete_account():
+    index = st.number_input("account id (index)", min_value=0, step=1)
+    if st.button("Confirm delete"):
+        if index is not None:
+            try:
+                bank.delete_account(index)
+                st.session_state["active_action"] = None
+                st.rerun()
+            except (IndexError, ValueError) as e:
+                error_dialog(e)
 
 ACTIONS = {
     "Add Account": render_add_account,
