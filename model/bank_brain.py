@@ -8,15 +8,17 @@ from banking_data.account import Account
 
 BALANCE_SCALE = 100
 
+
 class BankBrain(nn.Module):
     def __init__(self):
         super(BankBrain, self).__init__()
-        self.fc1 = nn.Linear(1,3)
-        self.fc2 = nn.Linear(3,2)
+        self.fc1 = nn.Linear(1, 3)
+        self.fc2 = nn.Linear(3, 2)
 
     def forward(self, x):
         x = F.relu(self.fc1(x))
         return self.fc2(x)
+
 
 class BankModel:
     def __init__(self):
@@ -37,7 +39,7 @@ class BankModel:
     def update_epsilon(self) -> None:
         self.epsilon = self.epsilon * self.epsilon_decay
 
-    def train(self,account: Account ,action: int, reward: int) -> None:
+    def train(self, account: Account, action: int, reward: int) -> None:
         state = self.get_state(account).unsqueeze(0)  # (1, 1)
         prediction = self.brain(state)  # (1, 2)
 

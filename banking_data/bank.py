@@ -2,9 +2,10 @@ from banking_data.account import Account
 from model.bank_brain import BankModel
 
 OPERATIONS_PER_MONTH = 10
-PERCENTAGE_PER_MONTH = 10
+PERCENTAGE_PER_MONTH = 2
 PERCENTAGE_TO_SAVE = 10
 MIN_BALANCE = 50
+
 
 class Bank:
     account_list: list[Account]
@@ -37,21 +38,20 @@ class Bank:
         self.account_list.append(acc)
         print(f"New account {owner} created at index {len(self.account_list)}")
 
-
     def delete_account(self, index: int) -> None:
         self._validate_index(index)
         self.account_list.pop(index)
 
     def add_money(self, index: int, amount: float) -> None:
         self._validate_index(index)
-        
+
         acc = self.account_list[index]
         acc.deposit(amount, self.month)
         self.inc_operations()
 
     def remove_money(self, index: int, amount: float) -> None:
         self._validate_index(index)
-        
+
         acc = self.account_list[index]
         acc.withdraw(amount, self.month)
         self.inc_operations()
@@ -75,7 +75,6 @@ class Bank:
         acc2.deposit(amount, self.month)
         self.inc_operations()
 
-
     def inc_operations(self) -> None:
         self.operations += 1
         if self.operations % OPERATIONS_PER_MONTH == 0:
@@ -97,8 +96,7 @@ class Bank:
                 if cut > 0:
                     account.save(cut, self.month)
 
-            if self.month % 50 == 0:
-                print(f"account [{account.owner}] chose {action} with can_save being {can_save}, reward: {reward}")
+            print(f"account [{account.owner}] chose {action} with can_save being {can_save}, reward: {reward}")
 
     def trigger_interest(self) -> None:
         for acc in self.account_list:

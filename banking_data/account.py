@@ -8,6 +8,7 @@ class OperationType(StrEnum):
     SAVINGS = "savings"
     INTEREST = "interest"
 
+
 @dataclass
 class Account:
     owner: str
@@ -17,14 +18,14 @@ class Account:
 
     def to_dict(self) -> dict:
         return {
-                "owner": self.owner,
-                "balance": self._balance,
-                "savings": self._savings,
-                "history": list(self._history)
+            "owner": self.owner,
+            "balance": self._balance,
+            "savings": self._savings,
+            "history": list(self._history)
         }
 
     def get_data(self) -> str:
-        return  f"{self.owner:<10} balance: {self._balance:>8.2f}   savings: {self._savings:>8.2f}"
+        return f"{self.owner:<10} balance: {self._balance:>8.2f}   savings: {self._savings:>8.2f}"
 
     def get_history(self) -> str:
         if not self._history:
@@ -35,7 +36,7 @@ class Account:
                 f"month {entry['month']:>2}: {entry['type']:<10} {entry['amount']:>8.2f}"
             )
         return "\n".join(lines)
-    
+
     def _require_positive(self, amount: float, action: str) -> None:
         if amount <= 0:
             raise ValueError(f"{action} amount can't be non positive")
