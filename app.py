@@ -30,6 +30,14 @@ def render_add_account():
             st.session_state["active_action"] = None
             st.rerun()
 
+
+def render_simulate():
+    months = st.number_input("Months", min_value=1, value=10, step=1)
+    if st.button("Confirm Simulate"):
+        simulate(bank, int(months))
+        st.session_state["active_action"] = None
+        st.rerun()
+
 ACTIONS = {
     "Add Account": render_add_account,
     "Simulate": render_simulate,
