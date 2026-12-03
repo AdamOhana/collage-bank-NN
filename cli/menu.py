@@ -1,4 +1,4 @@
-from cli.commands import Command
+from cli.manual_commands import Command
 from banking_data.bank import Bank
 
 EXIT_KEY = "0"
