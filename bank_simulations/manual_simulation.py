@@ -5,7 +5,7 @@ testing purposes only
 from banking_data.bank import Bank
 from banking_data.account import Account
 from cli.menu import Menu
-from cli import manual_commands as cmd
+from cli import commands as cmd
 
 # The following are the default bank and menu fields
 bank = Bank([
