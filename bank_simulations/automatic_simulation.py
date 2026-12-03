@@ -4,38 +4,21 @@ import random
 from banking_data.bank import Bank
 from banking_data.account import Account
 from model.bank_brain import BankModel
-
-
-def _random_amount() -> float:
-    return round(random.uniform(1, 30), 2)
-
-
-def _deposit(bank: Bank) -> None:
-    bank.add_money(random.randint(0, len(bank.account_list)), _random_amount())
-
-
-def _withdraw(bank: Bank) -> None:
-    bank.remove_money(random.randint(0, len(bank.account_list)), _random_amount())
-
-
-def _save(bank: Bank) -> None:
-    bank.transfer_to_savings(random.randint(0, len(bank.account_list)), _random_amount())
-
-
-def _send(bank: Bank) -> None:
-    bank.send_money(random.randint(0, len(bank.account_list)), random.randint(0, len(bank.account_list)),
-                    _random_amount())
+from cli.commands import (AutoSendMoney, 
+                          AutoDepositMoney, AutoWithdrawMoney,
+                          AutoTransferToSavings
+                          )
 
 
 ACTIONS = [
-    _deposit,
-    _deposit,
-    _deposit,
-    _deposit,
-    _withdraw,
-    _withdraw,
-    _save,
-    _send
+    AutoDepositMoney(),
+    AutoDepositMoney(),
+    AutoDepositMoney(),
+    AutoDepositMoney(),
+    AutoWithdrawMoney(),
+    AutoWithdrawMoney(),
+    AutoTransferToSavings(),
+    AutoSendMoney()
 ]
 
 
@@ -44,7 +27,7 @@ def simulate(bank: Bank, months: int) -> None:
     while bank.month < target_month:
         action = random.choice(ACTIONS)
         try:
-            action(bank)
+            action.execute(bank)
         except (ValueError, IndexError):
             pass
 
